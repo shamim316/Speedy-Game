@@ -1,0 +1,7 @@
+{
+  // Cloudflare Workers: serves the docs folder as a static site
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wild-throttle",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" }
+}

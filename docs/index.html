@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Wild Throttle</title>
+<meta name="description" content="An arcade racing game for your browser. Ten odd vehicles, five roads, police chases and original music.">
+<meta name="theme-color" content="#e9a213"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb000'/%3E%3Cpath d='M5 9h5l2 10 3-7h3l2 7 2-10h5l-4 15h-5l-2-6-2 6H9z' fill='%2314161a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
+</head>
+<body data-screen="menu">
+<canvas id="view"></canvas>
+<p id="nogl" hidden>This game needs WebGL 2. Turn on hardware acceleration in your browser settings, or try another browser.</p>
+
+<main id="menu">
+  <header><h1>Wild<br>Throttle</h1>
+    <nav role="tablist"><button role="tab" data-tab="garage">Garage</button><button role="tab" data-tab="road">Road</button><button role="tab" data-tab="rules">Rules</button><button role="tab" data-tab="music">Sound</button></nav>
+    <button class="go">Drive</button></header>
+  <p id="oops" hidden>That road failed to load. Try again, or set Graphics to Fast under Sound.</p>
+  <section class="panel" id="p-garage"><div id="car"></div><div id="paints"></div><div class="arrows"><button id="prev" aria-label="Previous vehicle">‹</button><button id="next" aria-label="Next vehicle">›</button></div><div id="lineup"></div></section>
+  <section class="panel" id="p-road" hidden><div id="tracks"></div><div id="sky" class="card"></div></section>
+  <section class="panel" id="p-rules" hidden><div id="rules" class="card"></div>
+    <div class="card keys"><h3>Controls</h3><dl><dt>Drive</dt><dd>Arrow keys or W A S D</dd><dt>Drift</dt><dd>Space</dd><dt>Gadget</dt><dd>X or Shift</dd><dt>Camera</dt><dd>C</dd><dt>Look back</dt><dd>B</dd><dt>Reset car</dt><dd>R</dd><dt>Next song</dt><dd>N</dd><dt>Pause</dt><dd>P or Esc</dd></dl></div></section>
+  <section class="panel" id="p-music" hidden><div id="songs"></div><div id="sound" class="card"></div></section>
+</main>
+
+<div id="loading" hidden><h2 id="load-name"></h2><p id="load-tip"></p><i></i></div>
+
+<div id="hud" hidden>
+  <div id="info"></div><div id="clock"></div><div id="heat" hidden></div><canvas id="map" width="300" height="300"></canvas>
+  <div id="warn" role="status" hidden></div><div id="toast" role="status"></div><div id="count"></div>
+  <div class="gadget" id="g-desk"><kbd>X</kbd><b></b></div><canvas id="gauge" width="320" height="320"></canvas>
+  <div id="tools"><button id="b-pause" aria-label="Pause">II</button><button id="b-cam">Cam</button><button id="b-reset">Reset</button></div>
+  <div id="pads"><button data-hold="left" aria-label="Steer left">◀</button><button data-hold="right" aria-label="Steer right">▶</button><button data-hold="gas">Gas</button><button data-hold="brake">Brake</button><button data-hold="drift">Drift</button><button data-hold="gadget" class="gadget"><b></b></button></div>
+</div>
+
+<div class="modal" id="pause" hidden><div><h2>Paused</h2><button id="resume" class="main">Resume</button><button id="restart">Restart</button><button id="skip">Next song</button><button id="quit">Back to garage</button></div></div>
+<div class="modal" id="results" hidden><div><h2 id="res-title"></h2><ol id="res-list"></ol><p id="res-best"></p><button id="again" class="main">Race again</button><button id="quit2">Back to garage</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
